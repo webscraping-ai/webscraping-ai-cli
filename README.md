@@ -40,7 +40,7 @@ webscraping-ai html https://example.com --api-key your-key-here
 
 ```bash
 webscraping-ai html  <url> [flags]         # Full rendered HTML
-webscraping-ai text  <url> [flags]         # Visible text (plain | json | xml)
+webscraping-ai text  <url> [flags]         # Page content as Markdown (plain | json | xml)
 webscraping-ai selected <url> --selector <css>           # One CSS area
 webscraping-ai selected-multiple <url> --selector a --selector b ...
 webscraping-ai ask <url> --question "..."  # AI question about the page
@@ -99,7 +99,7 @@ Common flags shared by every scrape command:
 | `--wait-for CSS`         | CSS selector to wait for                                 |
 | `--headers JSON`         | HTTP headers to forward; inline JSON or `@file.json`     |
 | `--custom-proxy URL`     | `http://user:pass@host:port`                             |
-| `--js-script CODE`       | Custom JS to evaluate on the target page                 |
+| `--js-script CODE`       | Custom JS to evaluate on the target page (`html` only)   |
 | `--error-on-404`         | Treat 404 responses as errors                            |
 | `--error-on-redirect`    | Treat redirects as errors                                |
 | `--output FILE`          | Write to FILE instead of stdout                          |

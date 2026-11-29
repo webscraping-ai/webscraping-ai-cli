@@ -40,7 +40,7 @@ The CLI exposes 10 subcommands, one per API endpoint:
 | Command             | What it does                                      |
 | ------------------- | ------------------------------------------------- |
 | `html`              | Fetch the full rendered HTML of a page            |
-| `text`              | Fetch only the visible text (plain / JSON / XML)  |
+| `text`              | Fetch page content as Markdown (plain/JSON/XML)   |
 | `selected`          | Fetch HTML of one CSS-selected area               |
 | `selected-multiple` | Fetch HTML of multiple CSS-selected areas at once |
 | `ask`               | Ask a natural-language question about a page (AI) |
@@ -83,8 +83,8 @@ webscraping-ai html https://example.com --no-js
 # Article body as plain text
 webscraping-ai text https://news.example.com/article --text-format plain
 
-# Inner HTML of the first H1
-webscraping-ai selected https://example.com --selector h1
+# Inner HTML of the page title
+webscraping-ai selected https://example.com --selector title
 
 # Three elements in one request
 webscraping-ai selected-multiple https://shop.example.com/item \
