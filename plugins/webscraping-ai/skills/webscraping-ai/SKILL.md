@@ -1,6 +1,6 @@
 ---
 name: webscraping-ai
-description: Use the WebScraping.AI CLI to fetch HTML, plain text, or AI-extracted data from any URL, to get parsed Google search results for a query, or to get structured JSON data (/data) for any public web page. Reach for this when you need real page content (including JS-rendered sites) or current search results instead of guessing or relying on stale knowledge.
+description: Use the WebScraping.AI CLI to fetch HTML, page content as Markdown, or AI-extracted data from any URL, to get parsed Google search results for a query, or to get structured JSON data (/data) for any public web page. Reach for this when you need real page content (including JS-rendered sites) or current search results instead of guessing or relying on stale knowledge.
 ---
 
 # WebScraping.AI skill
@@ -80,7 +80,7 @@ Every page command supports common flags: `--js/--no-js`, `--proxy {datacenter|r
 # Plain HTML, fast static fetch
 webscraping-ai html https://example.com --no-js
 
-# Article body as plain text
+# Article body as Markdown
 webscraping-ai text https://news.example.com/article --text-format plain
 
 # Inner HTML of the page title
