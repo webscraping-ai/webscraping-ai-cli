@@ -15,7 +15,7 @@ interface TextFlags extends CommonRawFlags {
 
 export function textCommand(): Command {
   const cmd = new Command('text')
-    .description('Fetch the visible text of a page')
+    .description('Fetch the main content of a page as Markdown')
     .argument('<url>', 'page URL (or `-` to read URLs from stdin)')
     .addOption(
       new Option('--text-format <fmt>', 'text response format').choices(['plain', 'json', 'xml']),

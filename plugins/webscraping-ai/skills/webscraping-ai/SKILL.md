@@ -1,6 +1,6 @@
 ---
 name: webscraping-ai
-description: Use the WebScraping.AI CLI to fetch HTML, plain text, or AI-extracted data from any URL, to get parsed Google search results for a query, or to get structured JSON data (/data) for any public web page. Reach for this when you need real page content (including JS-rendered sites) or current search results instead of guessing or relying on stale knowledge.
+description: Use the WebScraping.AI CLI to fetch HTML, page content as Markdown, or AI-extracted data from any URL, to get parsed Google search results for a query, or to get structured JSON data (/data) for any public web page. Reach for this when you need real page content (including JS-rendered sites) or current search results instead of guessing or relying on stale knowledge.
 ---
 
 # WebScraping.AI skill
@@ -40,7 +40,7 @@ The CLI exposes 10 subcommands, one per API endpoint:
 | Command             | What it does                                      |
 | ------------------- | ------------------------------------------------- |
 | `html`              | Fetch the full rendered HTML of a page            |
-| `text`              | Fetch only the visible text (plain / JSON / XML)  |
+| `text`              | Fetch page content as Markdown (plain/JSON/XML)   |
 | `selected`          | Fetch HTML of one CSS-selected area               |
 | `selected-multiple` | Fetch HTML of multiple CSS-selected areas at once |
 | `ask`               | Ask a natural-language question about a page (AI) |
@@ -80,11 +80,11 @@ Every page command supports common flags: `--js/--no-js`, `--proxy {datacenter|r
 # Plain HTML, fast static fetch
 webscraping-ai html https://example.com --no-js
 
-# Article body as plain text
+# Article body as Markdown
 webscraping-ai text https://news.example.com/article --text-format plain
 
-# Inner HTML of the first H1
-webscraping-ai selected https://example.com --selector h1
+# Inner HTML of the page title
+webscraping-ai selected https://example.com --selector title
 
 # Three elements in one request
 webscraping-ai selected-multiple https://shop.example.com/item \

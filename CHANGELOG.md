@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Docs: `data --country` has no fixed `us` default: Indeed country sites (e.g. uk.indeed.com) use that site's country, everything else `us`.
 - Docs: `data` lists the retryable, uncharged 500 `timeout` and `ai_unavailable` errors; the books.toscrape.com example now shows type `book` and currency `£`.
 - Agent skill: drops the claim that `--format text` strips markup (`selected` returns the inner HTML of the first matching element; `--format json` wraps it as `{"result": ...}`); the `--proxy` list includes `auto`; the API documentation link points to https://webscraping.ai/docs.
+- Docs and help: `text` returns the page's main content as Markdown (not "visible text"); `--js-script` is run only by `html`; the smoke test and agent-skill example use `title` (and `p`) on example.com, which no longer has an `<h1>`.
 - Smoke script: the any-site `data` check names 500 `ai_unavailable` as an accepted error.
 
 ## 1.3.0 — 2026-10-24

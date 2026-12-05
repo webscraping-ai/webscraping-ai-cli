@@ -58,7 +58,10 @@ export function addCommonScrapeOptions(cmd: Command): Command {
       '--headers <json>',
       'HTTP headers to forward to the target page; JSON object or @file.json',
     )
-    .option('--js-script <code>', 'custom JS to evaluate on the target page')
+    .option(
+      '--js-script <code>',
+      'custom JS to evaluate on the target page (only `html` runs it; other commands ignore it)',
+    )
     .option('--custom-proxy <url>', 'custom proxy URL: http://user:pass@host:port')
     .option('--error-on-404', 'return error on 404')
     .option('--error-on-redirect', 'return error on redirect');

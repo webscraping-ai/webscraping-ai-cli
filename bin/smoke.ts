@@ -155,14 +155,14 @@ const cases: Case[] = [
     },
   },
   { name: 'text', args: ['text', target, ...cheap] },
-  { name: 'selected', args: ['selected', target, '--selector', 'h1', ...cheap] },
+  { name: 'selected', args: ['selected', target, '--selector', 'title', ...cheap] },
   {
     name: 'selected-multiple',
     args: [
       'selected-multiple',
       target,
       '--selector',
-      'h1',
+      'title',
       '--selector',
       'p',
       '--no-pretty',
