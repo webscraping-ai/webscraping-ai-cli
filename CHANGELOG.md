@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Agent skill: drops the claim that `--format text` strips markup (`selected` returns the inner HTML of the first matching element; `--format json` wraps it as `{"result": ...}`); the `--proxy` list includes `auto`; the API documentation link points to https://webscraping.ai/docs.
 - Docs and help: `text` returns the page's main content as Markdown (not "visible text"); `--js-script` is run only by `html`; the smoke test and agent-skill example use `title` (and `p`) on example.com, which no longer has an `<h1>`.
 - Smoke script: the any-site `data` check names 500 `ai_unavailable` as an accepted error.
+- Docs, help and code comments: `selected-multiple` needs at least one `--selector` (required in the API spec); without one the API returns a billed `[[]]`, not whole-page HTML. Agent skill: `search_information.total_results` is no longer listed among the optional `serp` fields (the API no longer returns it).
 
 ## 1.3.0 — 2026-10-24
 

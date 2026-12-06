@@ -90,9 +90,9 @@ export function buildSelectedOptions(
   flags: CommonRawFlags,
   resolved: ResolvedCommonOptions,
 ): SelectedOptions {
-  // `selector` is optional in the OpenAPI schema, but the API answers a 400
-  // "Element not found" without one. Only attach it when provided. (The installed SDK types
-  // still mark it required, so build the object as a partial and cast.)
+  // `selector` is required in the OpenAPI schema; without it the API answers a 400
+  // "Element not found". Only attach it when provided. (The SDK types leave it
+  // optional; the object is built as a partial, which makes `url` optional too, so cast.)
   const out: Partial<SelectedOptions> = { url, ...buildCommonOptions(flags, resolved) };
   if (selector !== undefined) out.selector = selector;
   if (flags.format) out.format = flags.format;
@@ -105,9 +105,9 @@ export function buildSelectedMultipleOptions(
   flags: CommonRawFlags,
   resolved: ResolvedCommonOptions,
 ): SelectedMultipleOptions {
-  // `selectors` is optional per the OpenAPI spec: omitting it returns the
-  // whole-page HTML. Only attach it when non-empty. (The installed SDK types
-  // still mark it required, so build the object as a partial and cast.)
+  // `selectors` is required in the OpenAPI spec; without it the API returns
+  // `[[]]` (billed). Only attach it when non-empty. (The SDK types leave it
+  // optional; the object is built as a partial, which makes `url` optional too, so cast.)
   const out: Partial<SelectedMultipleOptions> = { url, ...buildCommonOptions(flags, resolved) };
   if (selectors.length > 0) out.selectors = selectors;
   return out as SelectedMultipleOptions;
