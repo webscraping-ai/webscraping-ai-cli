@@ -18,7 +18,7 @@ export function selectedMultipleCommand(): Command {
     .argument('<url>', 'page URL (or `-` to read URLs from stdin)')
     .option(
       '-s, --selector <css>',
-      'CSS selector — pass multiple times for multiple selectors',
+      'CSS selector — pass multiple times for multiple selectors; required by the API (without it the API returns `[[]]`, billed)',
       collectMulti,
       [] as string[],
     );
@@ -26,7 +26,7 @@ export function selectedMultipleCommand(): Command {
   addCommonScrapeOptions(cmd);
 
   cmd.action(async (url: string, opts: SelectedMultipleFlags) => {
-    // `--selector` is optional: omitting it returns whole-page HTML.
+    // `--selector` is required by the API; without it the API returns `[[]]` (billed).
     const selectors = opts.selector ?? [];
     const apiKey = await resolveApiKey({ flag: opts.apiKey });
     const headers = await parseHeaders(opts.headers);

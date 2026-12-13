@@ -121,7 +121,7 @@ describe('buildSelectedMultipleOptions', () => {
     expect(result).toEqual({ url: 'https://example.com', selectors: ['h1', '.price'] });
   });
 
-  it('omits selectors when none given (whole-page HTML)', () => {
+  it('omits selectors when none given (the API returns a billed `[[]]`)', () => {
     const result = buildSelectedMultipleOptions('https://example.com', [], {}, {});
     expect(result).toEqual({ url: 'https://example.com' });
     expect(result).not.toHaveProperty('selectors');
