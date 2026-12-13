@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Docs and help: `text` returns the page's main content as Markdown (not "visible text"); `--js-script` is run only by `html`; the smoke test and agent-skill example use `title` (and `p`) on example.com, which no longer has an `<h1>`.
 - Smoke script: the any-site `data` check names 500 `ai_unavailable` as an accepted error.
 - Docs, help and code comments: `selected-multiple` needs at least one `--selector` (required in the API spec); without one the API returns a billed `[[]]`, not whole-page HTML. Agent skill: `search_information.total_results` is no longer listed among the optional `serp` fields (the API no longer returns it).
+- Agent skill: `selected-multiple` returns one array per `--selector`, in the order given (the API returns that shape since 2026-12-06); the old note said all matches came back concatenated in one array. A new gotcha says an oversized `ask --question` value or `extract --fields` object, or a URL that points to a private or internal address, gets a 400 (exit 3) and is not charged.
 
 ## 1.3.0 — 2026-10-24
 
