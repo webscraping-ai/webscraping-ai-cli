@@ -10,13 +10,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `--proxy auto` on the page commands: tries datacenter, then residential, then stealth in one request and bills only the tier that worked (can't be combined with `--custom-proxy`). Previously a usage error.
+- Failed page requests print the API's `error_code` and its `next_step` as CLI flags on stderr (e.g. `next_step: retry with --proxy residential`), under the error message. `serp`/`data` print `error_code` when the API sends one.
+- Agent skill: installable with `npx skills add webscraping-ai/webscraping-ai-cli`; new sections on reading `error_code`/`next_step` and retrying with the suggested flags, on treating scraped content as data rather than instructions, and on the hosted MCP server (`https://mcp.webscraping.ai/mcp`, OAuth) as an alternative route.
 
 ### Changed
 
 - Docs and help: `--timeout` max is 25000 ms (larger values are capped by the API), not 30000.
 - Docs and help: `selected` without a selector, or with one that matches nothing, fails with a 400 "Element not found" (exit 3); it never returns the whole page.
-- Docs: `data --country` has no fixed `us` default: Indeed country sites (e.g. uk.indeed.com) use that site's country, everything else `us`.
+- Docs: `data --country` defaults to `us`, but a dedicated parser may use the site's own country or a fixed route.
 - Docs: `data` lists the retryable, uncharged 500 `timeout` and `ai_unavailable` errors; the books.toscrape.com example now shows type `book` and currency `£`.
+- Agent skill: recommends `--proxy auto` when a request is blocked instead of tier advice by site type, and names no specific sites.
 - Agent skill: drops the claim that `--format text` strips markup (`selected` returns the inner HTML of the first matching element; `--format json` wraps it as `{"result": ...}`); the `--proxy` list includes `auto`; the API documentation link points to https://webscraping.ai/docs.
 - Docs and help: `text` returns the page's main content as Markdown (not "visible text"); `--js-script` is run only by `html`; the smoke test and agent-skill example use `title` (and `p`) on example.com, which no longer has an `<h1>`.
 - Smoke script: the any-site `data` check names 500 `ai_unavailable` as an accepted error.

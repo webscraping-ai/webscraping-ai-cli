@@ -5,7 +5,9 @@
 
 Official command-line client for the [WebScraping.AI](https://webscraping.ai) API. Fetch HTML, page content as Markdown, AI-extracted data, or single CSS selections from any URL — with JavaScript rendering, residential / stealth proxies, and per-country geolocation. See the [API documentation](https://webscraping.ai/docs) for the full parameter reference.
 
-Ships with an **AI agent skill** that you can install into Claude Code, Cursor, Windsurf, Kiro, OpenCode, Gemini CLI, GitHub Copilot, Augment, or Factory — your coding agent learns when and how to use the CLI for live page fetches.
+Ships with an **AI agent skill** that you can install into Claude Code, Codex, Cursor, Windsurf, Kiro, OpenCode, Gemini CLI, GitHub Copilot, Augment, Factory and other agents — your coding agent learns when and how to use the CLI for live page fetches. Quickest install: `npx skills add webscraping-ai/webscraping-ai-cli` ([details](#install-the-ai-agent-skill)).
+
+Prefer MCP? The same API is available as a hosted MCP server at `https://mcp.webscraping.ai/mcp` with OAuth login, no API key to copy ([setup](https://webscraping.ai/integrations/mcp-server)). The [open-source MCP server](https://github.com/webscraping-ai/webscraping-ai-mcp-server) is the self-hosted option.
 
 ## Install
 
@@ -69,7 +71,7 @@ Every search runs from one fixed location: `--location`, `--lat` + `--lon` or `-
 
 How the CLI surfaces the non-200 `/data` answers:
 
-- **503 `structure_processing`**: learning the page's structure took longer than the request, or another request is already learning that site. Not charged. The CLI prints the API's message (`We're still processing the data structure of this site. Retry in about 30 seconds; …`) with `(HTTP 503)` to stderr and exits 7; the body's `retry_after` (30 seconds) isn't printed. Run the same command again after about 30 seconds; the retry can return data (if learning failed meanwhile, it may learn again or answer the 422 below). In a stdin batch it stops the batch, like any failing item.
+- **503 `structure_processing`**: learning the page's structure took longer than the request, or another request is already learning that site. Not charged. The CLI prints the API's message (`We're still processing the data structure of this site. Retry in about 30 seconds; …`) with `(HTTP 503)` and an `error_code: structure_processing` line to stderr and exits 7; the body's `retry_after` (30 seconds) isn't printed. Run the same command again after about 30 seconds; the retry can return data (if learning failed meanwhile, it may learn again or answer the 422 below). In a stdin batch it stops the batch, like any failing item.
 - **422 `structure_unavailable`**: no structured data could be found on the page (empty page, login wall, …). Not charged. The CLI prints the error message with `(HTTP 422)` to stderr and exits 7. Use `extract` instead.
 - **400**: the API rejected the request (for example an invalid URL). Not charged; exit 3.
 - **500 `target_redirect`**: the page redirects to another site (redirects within the same site, such as http→https, `www` or a trailing slash, are followed). The message names the redirect target. Not charged; exit 7.
@@ -78,7 +80,7 @@ How the CLI surfaces the non-200 `/data` answers:
 
 None of the scrape flags below apply; `data` has its own:
 
-- `--country <code>`: two-letter country code of the proxy used to fetch the page. Without it, a page on an Indeed country site (e.g. uk.indeed.com) uses that site's country and everything else uses `us`. Some dedicated parsers use a fixed route and ignore it.
+- `--country <code>`: two-letter country code of the proxy used to fetch the page. Without it, `us` is used, though a dedicated parser may use the site's own country. Some dedicated parsers use a fixed route and ignore it.
 - `--transcript`: video pages on sites with a dedicated parser only. Also fetch the video's transcript into `data.transcript`. It's null when no matching captions are available. If the transcript fetch itself fails, the whole request fails with a 500 (exit 7) and is not charged.
 - `--transcript-language <code>`: with `--transcript`, the caption language to pick, e.g. `en` or `de`. Without it, English is preferred, then the first available track. If the video has no captions in that language, `data.transcript` is null.
 - `--param key=value` (repeatable): extra API parameters added after this CLI version, sent as-is. A repeated key, `api_key`, `url`, `from_cli`, `__proto__`, or a key that has its own flag (`country`, `transcript`, `transcript_language` — use the flag) is a usage error (exit 2).
@@ -107,7 +109,29 @@ Common flags shared by every scrape command:
 
 `<url>` may be `-` to read URLs from stdin (one per line; lines starting with `#` are ignored). With `--output FILE`, a stdin batch writes every result to FILE, one after another (the file is truncated once at the start).
 
+`--proxy auto` tries datacenter, then residential, then stealth within one request and bills only the tier that worked (it can't be combined with `--custom-proxy`). It's the simplest choice when a request is blocked on the default tier. See [pricing](https://webscraping.ai/docs) for what each tier costs.
+
+### When a page request fails
+
+Failures on the page commands (`html`, `text`, `selected`, `selected-multiple`, `ask`, `extract`) print the API's message, then the machine-readable `error_code` and, when another configuration is worth trying, the `next_step` flags to retry with:
+
+```text
+Error: The target website returned HTTP 403 (Forbidden) through a datacenter proxy: … (HTTP 500)
+error_code: target_blocked
+next_step: retry with --proxy residential
+```
+
+Rerun the same command with those flags added (`without --custom-proxy` means drop that flag). No `next_step` line means other settings won't help. Failed requests are not charged. `serp` and `data` print an `error_code` line when the API sends one, but no `next_step`.
+
 ## Install the AI agent skill
+
+With the [skills CLI](https://skills.sh) (works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI, GitHub Copilot and many other agents):
+
+```bash
+npx skills add webscraping-ai/webscraping-ai-cli
+```
+
+Or with this CLI's own installer:
 
 ```bash
 # Just for Claude Code
@@ -122,7 +146,14 @@ webscraping-ai setup list
 
 Supported editor ids: `claude-code`, `cursor`, `windsurf`, `kiro`, `opencode`, `gemini`, `copilot`, `augment`, `factory`. Re-run with `--force` to overwrite existing installations.
 
-You can also install the skill via the Claude Code [Plugin Marketplace](https://docs.anthropic.com/en/docs/claude-code/plugins) using the bundled `plugins/webscraping-ai/.claude-plugin/marketplace.json`.
+You can also install the skill as a Claude Code [plugin](https://docs.anthropic.com/en/docs/claude-code/plugins) from this repository's marketplace (`.claude-plugin/marketplace.json`):
+
+```text
+/plugin marketplace add webscraping-ai/webscraping-ai-cli
+/plugin install webscraping-ai@webscraping-ai
+```
+
+The skill itself is [`plugins/webscraping-ai/skills/webscraping-ai/SKILL.md`](plugins/webscraping-ai/skills/webscraping-ai/SKILL.md). The skill needs the CLI (or `npx`) and an API key; agents that speak MCP can use the hosted server at `https://mcp.webscraping.ai/mcp` instead.
 
 ## Exit codes
 
