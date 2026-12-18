@@ -29,8 +29,8 @@ function collect(value: string, previous: string[] = []): string[] {
  * When learning takes longer, or another request is already learning that
  * site, the API answers HTTP 503
  * (`error_code: "structure_processing"`, `retry_after`, not charged); the SDK
- * throws a plain `APIError`, so the message and `(HTTP 503)` go to stderr and
- * the command exits 7 like other unmapped API errors. A page with no
+ * throws a plain `APIError`, so the message with `(HTTP 503)` and an
+ * `error_code:` line go to stderr and the command exits 7 like other unmapped API errors. A page with no
  * structured data is a 422 (`structure_unavailable`, not charged), which also
  * exits 7. `-` reads one URL per line from stdin (blank and `#` lines
  * skipped, and the batch stops at the first failing item, like the other URL
@@ -49,7 +49,7 @@ export function dataCommand(): Command {
     .argument('<url>', 'page URL (or `-` to read URLs from stdin, one per line)')
     .option(
       '--country <code>',
-      "two-letter country code of the proxy used to fetch the page (default: us, or the site's own country on Indeed country sites such as uk.indeed.com)",
+      "two-letter country code of the proxy used to fetch the page (default: us; a dedicated parser may use the site's own country or a fixed route)",
     )
     .option(
       '--transcript',
