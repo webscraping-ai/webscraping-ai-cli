@@ -21,7 +21,7 @@ The package exposes two executables: `webscraping-ai` (primary) and `wsai` (shor
 
 ## Authenticate
 
-[Sign up](https://webscraping.ai/auth/sign_up) to get an API key — a free
+[Sign up](https://webscraping.ai/) to get an API key — a free
 trial, no credit card required. Your key lives in the
 [dashboard](https://webscraping.ai/dashboard).
 
@@ -146,7 +146,7 @@ webscraping-ai setup list
 
 Supported editor ids: `claude-code`, `cursor`, `windsurf`, `kiro`, `opencode`, `gemini`, `copilot`, `augment`, `factory`. Re-run with `--force` to overwrite existing installations.
 
-You can also install the skill as a Claude Code [plugin](https://docs.anthropic.com/en/docs/claude-code/plugins) from this repository's marketplace (`.claude-plugin/marketplace.json`):
+You can also install the skill as a Claude Code [plugin](https://code.claude.com/docs/en/plugins/overview) from this repository's marketplace (`.claude-plugin/marketplace.json`):
 
 ```text
 /plugin marketplace add webscraping-ai/webscraping-ai-cli
