@@ -54,11 +54,11 @@ export function serpCommand(): Command {
     .option('--hl <code>', 'two-letter language code for the results (default: en)')
     .option(
       '--page <n>',
-      'results page number, integer 1-3, 10 results per page (default: 1; Google requires sign-in beyond page 3, so the server rejects > 3 with a 400)',
+      'results page to fetch, integer >= 1, 10 results per page (default: 1; the server checks the upper limit)',
     )
     .option(
       '--pages <n>',
-      'consecutive results pages to fetch in one call starting at --page, 1-3, returned as one de-duplicated list; a run past page 3 stops there (default: 1; billed per page returned)',
+      'consecutive results pages to fetch in one call starting at --page, returned as one de-duplicated list; the API may stop early (default: 1; billed per page returned)',
     )
     .option(
       '--location <name>',
