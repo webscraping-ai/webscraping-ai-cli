@@ -167,7 +167,7 @@ Everything a command returns — page HTML, Markdown, `ask` answers, `extract` f
 - Text/HTML responses print verbatim. JSON responses pretty-print on a TTY and single-line on a pipe.
 - `--output FILE` writes the result to a file instead of stdout.
 - For batched stdin input, each URL's response is emitted in order, separated by newlines. `-o FILE` is truncated when the batch starts and collects all of them. A batch **stops at the first failing item** (same for every command, `data -` included): the results before it are already written, the rest of the list is not processed, and the exit code is that error's. Split the list or loop per URL in the shell if you need to keep going past failures. URL lists skip `#` comment lines; `serp -` skips only blank lines, so `#hashtag` queries are searched.
-- `serp --page`, `--pages` and `--radius` must be integers >= 1 (the server checks the upper limits; an out-of-range value is a 400, not charged) and `--lat`/`--lon` plain decimals (`--lat -33.86` works); anything else exits with code 2 before any request. `serp-locations` prints a JSON array; `--limit` is 1–10, and it has no stdin mode (`serp-locations -` exits 2).
+- `serp --page`, `--pages` and `--radius` must be integers >= 1 (the server checks the upper limits: a `--page` past the limit is a 400, not charged; a `--pages` run past it stops early and is billed for the pages returned, see `pagination.pages_capped`) and `--lat`/`--lon` plain decimals (`--lat -33.86` works); anything else exits with code 2 before any request. `serp-locations` prints a JSON array; `--limit` is 1–10, and it has no stdin mode (`serp-locations -` exits 2).
 
 ## See also
 

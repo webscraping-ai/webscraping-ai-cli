@@ -61,9 +61,9 @@ Every search runs from one fixed location: `--location`, `--lat` + `--lon` or `-
 - `--uule <value>`: a Google-encoded location (`w+CAIQICI…` or `a+…`).
 - `--lat <deg>` / `--lon <deg>`: the search origin in decimal degrees; use both. Negative values work as written (`--lat -33.86`). Anything but a plain decimal number is a usage error (exit 2).
 - `--radius <m>`: meters around `--location` or `--lat`/`--lon` (1–1000).
-- `--pages <n>`: fetch consecutive pages, starting at `--page`, as one de-duplicated list; the API may stop early (`pagination.pages_capped`). `position` then counts through the combined list, each result gets a `page` field and `pagination.pages_returned` says how many pages came back. Billed per page returned.
+- `--pages <n>`: fetch consecutive pages, starting at `--page`, as one de-duplicated list; the API may return fewer pages (see `pagination`). `position` then counts through the combined list, each result gets a `page` field and `pagination.pages_returned` says how many pages came back. Billed per page returned.
 
-`--pages` and `--radius` must be integers >= 1 (exit 2 otherwise). Which location flags may be combined, and the upper limits, are checked by the server (400, not charged).
+`--pages` and `--radius` must be integers >= 1 (exit 2 otherwise). Which location flags may be combined, and the upper limits, are checked by the server: a bad combination or a `--page` past the limit is a 400 (not charged), and a `--pages` run past the limit stops early and is billed for the pages returned.
 
 `serp-locations [query]` looks up names for `--location` and prints a JSON array of up to 10 locations, most populous first, each with `id`, `name`, `canonical_name`, `country_code`, `target_type`, `reach` and `gps` (`[longitude, latitude]`). Pass a result's `canonical_name` (or `id`) as `serp --location`. It matches English names (`petersburg`); without a query it returns the most populous locations. `--limit <n>` (integer >= 1, at most 10) caps the list. It is free and needs no API key on the server, but the CLI still sends the configured key like every command. Multi-word queries don't need quoting. There is no stdin mode: a lone `-` is a usage error (exit 2).
 

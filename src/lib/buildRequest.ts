@@ -163,9 +163,9 @@ function checkFinite(flag: string, value: number | undefined): void {
  * this deliberately does not go through `buildCommonOptions`. `page`,
  * `pages` and `radius` must be integers >= 1 and `lat`/`lon` finite numbers
  * (checking client-side saves a round trip). Ranges and which location
- * options combine are left to the server (see https://webscraping.ai/docs#serp),
- * which rejects them with a 400 (not billed). `location` and `uule` are sent
- * as given.
+ * options combine are left to the server (see https://webscraping.ai/docs#serp):
+ * a bad value or combination is a 400 (not billed), while a `pages` run past
+ * the page limit stops early. `location` and `uule` are sent as given.
  */
 export function buildSerpOptions(query: string, flags: SerpRawFlags = {}): SerpOptions {
   // Validate on the trimmed value but send the query as the user typed it.
