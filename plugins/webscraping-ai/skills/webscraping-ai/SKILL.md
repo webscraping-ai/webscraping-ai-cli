@@ -14,7 +14,7 @@ This skill runs the `webscraping-ai` command. If it isn't already on your `PATH`
 - **Install once (recommended):** `npm install -g webscraping-ai-cli`
 - **Zero-install per call:** prefix any command below with `npx -y webscraping-ai-cli` instead of `webscraping-ai` — e.g. `npx -y webscraping-ai-cli html https://example.com`.
 
-Both require Node.js 20+. The `npx` form is the safe fallback when you can't install globally.
+Both require Node.js 22+. The `npx` form is the safe fallback when you can't install globally.
 
 **No shell, or would rather not manage an API key?** The same API is available as a hosted MCP server at `https://mcp.webscraping.ai/mcp` (OAuth login in the browser, no API key to copy). In Claude Code: `claude mcp add --transport http webscraping-ai https://mcp.webscraping.ai/mcp`; in other MCP clients, add it as a remote (HTTP) server. Its tools mirror the commands below. Use whichever route the user has set up; this skill describes the CLI.
 
