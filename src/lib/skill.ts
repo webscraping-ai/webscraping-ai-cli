@@ -194,6 +194,6 @@ async function pathExists(path: string): Promise<boolean> {
 }
 
 async function copyDirectory(source: string, destination: string): Promise<void> {
-  // `fs.cp` with `recursive` exists on Node 16.7+; we target Node 20.
+  // `fs.cp` with `recursive` exists on Node 16.7+; we target Node 22.
   await fs.cp(source, destination, { recursive: true, force: true });
 }
