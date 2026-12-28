@@ -195,7 +195,7 @@ export function buildSerpOptions(query: string, flags: SerpRawFlags = {}): SerpO
 /**
  * Options for `/serp/locations`. A blank query is omitted, so the server
  * returns the most populous locations. `limit` must be an integer >= 1 (the
- * server rejects values above 10 with a 400).
+ * server checks the upper limit).
  */
 export function buildSerpLocationsOptions(
   query: string | undefined,

@@ -65,15 +65,9 @@ export function serpCommand(): Command {
       'where the search runs from: a name like "Austin, TX" or "Austin,Texas,United States", or an id from `serp-locations`',
     )
     .option('--uule <value>', 'Google-encoded location (w+CAIQICI… or a+…)')
-    .option(
-      '--lat <deg>',
-      'latitude of the search origin in decimal degrees (-90 to 90; needs --lon)',
-    )
-    .option(
-      '--lon <deg>',
-      'longitude of the search origin in decimal degrees (-180 to 180; needs --lat)',
-    )
-    .option('--radius <m>', 'radius in meters around --location or --lat/--lon, integer 1-1000')
+    .option('--lat <deg>', 'latitude of the search origin in decimal degrees (needs --lon)')
+    .option('--lon <deg>', 'longitude of the search origin in decimal degrees (needs --lat)')
+    .option('--radius <m>', 'radius in meters around --location or --lat/--lon, integer >= 1')
     .option('-k, --api-key <key>', 'API key (overrides $WEBSCRAPING_AI_API_KEY and config file)')
     .option('-o, --output <file>', 'write result to FILE instead of stdout')
     .option('--pretty', 'pretty-print JSON output (default on TTY)')

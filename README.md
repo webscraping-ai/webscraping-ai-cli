@@ -62,12 +62,12 @@ Every search runs from one fixed location: `--location`, `--lat` + `--lon` or `-
 - `--location <name>`: a canonical name (`Austin,Texas,United States`), a looser one (`Austin, TX`; large cities also match local names, e.g. `Москва`) or a location `id` from `serp-locations`. Sent as given. An unknown name returns a 400 (exit 3, not charged).
 - `--uule <value>`: a Google-encoded location (`w+CAIQICI…` or `a+…`).
 - `--lat <deg>` / `--lon <deg>`: the search origin in decimal degrees; use both. Negative values work as written (`--lat -33.86`). Anything but a plain decimal number is a usage error (exit 2).
-- `--radius <m>`: meters around `--location` or `--lat`/`--lon` (1–1000).
+- `--radius <m>`: meters around `--location` or `--lat`/`--lon`.
 - `--pages <n>`: fetch consecutive pages, starting at `--page`, as one de-duplicated list; the API may return fewer pages (see `pagination`). `position` then counts through the combined list, each result gets a `page` field and `pagination.pages_returned` says how many pages came back. Billed per page returned.
 
 `--pages` and `--radius` must be integers >= 1 (exit 2 otherwise). Which location flags may be combined, and the upper limits, are checked by the server: a bad combination, a `--page` past the limit or an out-of-range `--radius` is a 400 (not charged), and a `--pages` run past the limit stops early and is billed for the pages returned.
 
-`serp-locations [query]` looks up names for `--location` and prints a JSON array of up to 10 locations, most populous first, each with `id`, `name`, `canonical_name`, `country_code`, `target_type`, `reach` and `gps` (`[longitude, latitude]`). Pass a result's `canonical_name` (or `id`) as `serp --location`. It matches English names (`petersburg`); without a query it returns the most populous locations. `--limit <n>` (integer >= 1, at most 10) caps the list. It is free and needs no API key on the server, but the CLI still sends the configured key like every command. Multi-word queries don't need quoting. There is no stdin mode: a lone `-` is a usage error (exit 2).
+`serp-locations [query]` looks up names for `--location` and prints a JSON array of matching locations, most populous first, each with `id`, `name`, `canonical_name`, `country_code`, `target_type`, `reach` and `gps` (`[longitude, latitude]`). Pass a result's `canonical_name` (or `id`) as `serp --location`. It matches English names (`petersburg`); without a query it returns the most populous locations. `--limit <n>` (integer >= 1, default 10; the server checks the upper limit) caps the list. It is free and needs no API key on the server, but the CLI still sends the configured key like every command. Multi-word queries don't need quoting. There is no stdin mode: a lone `-` is a usage error (exit 2).
 
 `data <url>` returns structured JSON for any public web page. Pass the page's normal URL; the site the page belongs to and the kind of page are detected server-side and echoed in `request_parameters` (`provider`, e.g. `toscrape.com`; `type`, e.g. `product`), next to `parse_status` (`ok`, `parse_failed` or `not_found`) and `data` (shape depends on the site and page kind; `null` when nothing parsed). Both `provider` and `type` are open sets. The CLI never checks the URL itself and sends it exactly as given. Some popular sites have dedicated parsers with fixed fields; for other sites, the first request for a new kind of page also has an AI model learn the page's structure, so it can take up to about 45 seconds, and afterwards pages of that kind on that site return data straight away. `data` uses a fixed 60-second client timeout, which covers that. Priced per request. See [pricing](https://webscraping.ai/docs#data). `parse_failed`/`not_found` results are charged; failed fetches are not.
 
@@ -98,8 +98,8 @@ Common flags shared by every scrape command:
 | `--proxy TYPE`           | `datacenter` (default), `residential`, `stealth`, `auto` |
 | `--country CC`           | Two-letter proxy country code                            |
 | `--device TYPE`          | `desktop`, `mobile`, `tablet`                            |
-| `--timeout MS`           | Total page-retrieval timeout (max 25000)                 |
-| `--js-timeout MS`        | JS rendering time after page load (max 20000)            |
+| `--timeout MS`           | Page-retrieval timeout; the API caps larger values       |
+| `--js-timeout MS`        | JS rendering time after page load                        |
 | `--wait-for CSS`         | CSS selector to wait for                                 |
 | `--headers JSON`         | HTTP headers to forward; inline JSON or `@file.json`     |
 | `--custom-proxy URL`     | `http://user:pass@host:port`                             |
@@ -108,6 +108,8 @@ Common flags shared by every scrape command:
 | `--error-on-redirect`    | Treat redirects as errors                                |
 | `--output FILE`          | Write to FILE instead of stdout                          |
 | `--pretty / --no-pretty` | Force pretty / single-line JSON                          |
+
+The current limits for these values are in the [API docs](https://webscraping.ai/docs).
 
 `<url>` may be `-` to read URLs from stdin (one per line; lines starting with `#` are ignored). With `--output FILE`, a stdin batch writes every result to FILE, one after another (the file is truncated once at the start).
 

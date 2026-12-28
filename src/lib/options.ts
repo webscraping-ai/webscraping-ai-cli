@@ -51,8 +51,12 @@ export function addCommonScrapeOptions(cmd: Command): Command {
     .addOption(
       new Option('--device <type>', 'device emulation').choices(['desktop', 'mobile', 'tablet']),
     )
-    .option('--timeout <ms>', 'page-retrieval timeout in ms (max 25000)', integerParser)
-    .option('--js-timeout <ms>', 'JS rendering time in ms after load (max 20000)', integerParser)
+    .option(
+      '--timeout <ms>',
+      'page-retrieval timeout in ms (the API caps larger values)',
+      integerParser,
+    )
+    .option('--js-timeout <ms>', 'JS rendering time in ms after load', integerParser)
     .option('--wait-for <selector>', 'CSS selector to wait for before returning content')
     .option(
       '--headers <json>',

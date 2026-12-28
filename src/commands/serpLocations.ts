@@ -17,7 +17,7 @@ interface SerpLocationsFlags {
 
 /**
  * `serp-locations [query...]` — look up names for `serp --location` (wraps
- * /serp/locations). Prints a JSON array of up to 10 locations, most populous
+ * /serp/locations). Prints a JSON array of matching locations, most populous
  * first; pass a result's `canonical_name` (or `id`) as `--location`. Matches
  * English names. Multiple words are joined with spaces; without a query the
  * most populous locations are returned. The endpoint is free and needs no
@@ -32,7 +32,10 @@ export function serpLocationsCommand(): Command {
       'Look up names for `serp --location` and print them as a JSON array (wraps /serp/locations, free)',
     )
     .argument('[query...]', 'part of a location name, e.g. austin (default: most populous)')
-    .option('--limit <n>', 'maximum number of locations, integer 1-10 (default: 10)')
+    .option(
+      '--limit <n>',
+      'maximum number of locations, integer >= 1 (default: 10; the server checks the upper limit)',
+    )
     .option('-k, --api-key <key>', 'API key (overrides $WEBSCRAPING_AI_API_KEY and config file)')
     .option('-o, --output <file>', 'write result to FILE instead of stdout')
     .option('--pretty', 'pretty-print JSON output (default on TTY)')
