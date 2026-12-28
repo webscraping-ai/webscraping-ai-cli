@@ -17,6 +17,8 @@ npm install -g webscraping-ai-cli
 npx -y webscraping-ai-cli --help
 ```
 
+Requires Node.js 22 or newer.
+
 The package exposes two executables: `webscraping-ai` (primary) and `wsai` (short alias).
 
 ## Authenticate
